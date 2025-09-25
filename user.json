@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "username": "Aryan",
+      "password": "password",
+      "task": [
+        "todo backend finished now sleep buddy"
+      ]
+    }
+  ]
+}
