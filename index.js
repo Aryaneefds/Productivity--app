@@ -28,6 +28,7 @@ app.post("/signup", function (req,res){
 
     const user = DB.users.find(user => user.username === username && user.password === password);
     if(user){
+        
         res.status(409).send({
             msg:"User already exists"
         })
@@ -41,8 +42,12 @@ app.post("/signup", function (req,res){
 
         writeDB(DB);
         console.log(DB);
+        const token = jwt.sign({
+            username
+        },JWT_secret);
+
         res.send({
-            msg:"login successfull"
+            token:token
         })
     }
     
